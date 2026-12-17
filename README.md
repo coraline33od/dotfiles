@@ -47,6 +47,8 @@ Opinionated dotfiles managed with [chezmoi](https://chezmoi.io). One repo config
 
 ## Install
 
+> **Rebuilding this Mac after a factory reset?** Follow [docs/RESTORE.md](docs/RESTORE.md). It lists what to save first and the exact rebuild steps for this fork (`coraline33od/dotfiles`).
+
 > [!WARNING]
 > These scripts fetch and execute code from this repo in a single command. Review them first if that matters to you, or use the [inspect-first path](#inspect-first) below.
 >

@@ -33,7 +33,7 @@ fi
 
 script_dir="$(cd -P -- "$(dirname -- "$0")" && pwd -P)"
 
-DOTFILES_REPO_URL="${DOTFILES_REPO_URL:-https://github.com/chipwolf/dotfiles}"
+DOTFILES_REPO_URL="${DOTFILES_REPO_URL:-https://github.com/coraline33od/dotfiles}"
 DOTFILES_IMAGE_NAME="${DOTFILES_IMAGE_NAME:-ghcr.io/chipwolf/dotfiles}"
 DOTFILES_ATTESTATION_REPO="${DOTFILES_ATTESTATION_REPO:-chipwolf/dotfiles}"
 DOTFILES_RELEASE_TAG="${DOTFILES_RELEASE_TAG:-latest}"
