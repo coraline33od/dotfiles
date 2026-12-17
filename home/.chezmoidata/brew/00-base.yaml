@@ -88,11 +88,6 @@ brew:
             - { kind: env, name: CODESPACES, op: unset }
             - { kind: env, name: CI, op: unset }
         - type: brew
-          name: smart-mcp-proxy/mcpproxy/mcpproxy # MCP routing proxy
-          conditions:
-            - { kind: env, name: CODESPACES, op: unset }
-            - { kind: env, name: CI, op: unset }
-        - type: brew
           name: parallel
           conditions:
             - { kind: env, name: CODESPACES, op: unset }
@@ -189,17 +184,6 @@ brew:
           conditions:
             - { kind: os, op: is, value: mac }
         - type: cask
-          name: lulu # firewall
-          conditions:
-            - { kind: os, op: is, value: mac }
-            - { kind: env, name: PRIVATE, op: set }
-        - type: cask
-          name: smart-mcp-proxy/mcpproxy/mcpproxy # MCPProxy.app GUI
-          conditions:
-            - { kind: os, op: is, value: mac }
-            - { kind: env, name: CODESPACES, op: unset }
-            - { kind: env, name: CI, op: unset }
-        - type: cask
           name: obsidian
           conditions:
             - { kind: os, op: is, value: mac }
@@ -233,11 +217,6 @@ brew:
             - { kind: tty, op: is, value: true }
         - type: tap
           name: anomalyco/tap
-          conditions:
-            - { kind: env, name: CODESPACES, op: unset }
-            - { kind: env, name: CI, op: unset }
-        - type: tap
-          name: smart-mcp-proxy/mcpproxy
           conditions:
             - { kind: env, name: CODESPACES, op: unset }
             - { kind: env, name: CI, op: unset }

@@ -103,7 +103,7 @@ mcp:
     # run_onchange_after_mcpproxy_service_wsl.sh.tmpl when systemd is enabled).
 
     mcpproxy:
-      enabled: true
+      enabled: false # removed from this Mac on 2026-12-17; the app is uninstalled
       targets:
         cursor:
           enabled: true
