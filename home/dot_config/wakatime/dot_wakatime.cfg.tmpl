@@ -4,5 +4,5 @@
        again after you sign in to 1Password. Set DOTFILES_SKIP_1PASSWORD=1 to skip it. */ -}}
 {{- $skip := eq (env "DOTFILES_SKIP_1PASSWORD") "1" -}}
 {{- if and (not .codespaces) (not $skip) (lookPath "op") }}
-api_key = {{ onepasswordRead "op://Personal/WakaTime/credential" | quote }}
+api_key = {{ onepasswordRead "op://Infrastructure/WakaTime/credential" | quote }}
 {{- end }}
