@@ -1,5 +1,8 @@
 [settings]
-{{- $skipBitwarden := eq (env "DOTFILES_SKIP_BITWARDEN") "1" -}}
-{{- if and (not .codespaces) (not $skipBitwarden) }}
-api_key = {{ (bitwarden "item" "wakatime-api-key").login.password | quote }}
+{{- /* The API key comes from 1Password. On a fresh Mac, `op` is not installed until
+       brew bundle runs, so the key is left out on the first apply. Run `chezmoi apply`
+       again after you sign in to 1Password. Set DOTFILES_SKIP_1PASSWORD=1 to skip it. */ -}}
+{{- $skip := eq (env "DOTFILES_SKIP_1PASSWORD") "1" -}}
+{{- if and (not .codespaces) (not $skip) (lookPath "op") }}
+api_key = {{ onepasswordRead "op://Personal/WakaTime/credential" | quote }}
 {{- end }}

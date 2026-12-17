@@ -145,50 +145,8 @@ if ! chezmoi="$(command -v chezmoi)"; then
 	fi
 fi
 
-# Ensure Bitwarden CLI is available before chezmoi init (templates call bitwarden for secrets)
-if [ -z "${CODESPACES:-}" ]; then
-	if [ -z "${DOTFILES_FORCE_BITWARDEN:-}" ] && { [ ! -t 0 ] || [ ! -t 1 ]; }; then
-		echo "Skipping Bitwarden setup: non-interactive session detected. Set DOTFILES_FORCE_BITWARDEN=1 to force." >&2
-	elif [ "${DOTFILES_SKIP_BITWARDEN:-}" = "1" ]; then
-		echo "Skipping Bitwarden setup: DOTFILES_SKIP_BITWARDEN=1." >&2
-	else
-		if ! command -v bw >/dev/null 2>&1; then
-			if command -v brew >/dev/null 2>&1; then
-				echo "Installing Bitwarden CLI via Homebrew" >&2
-				brew install bitwarden-cli
-			else
-				echo "Bitwarden CLI (bw) is required but not installed and Homebrew is not available." >&2
-				echo "Install it manually: https://bitwarden.com/help/cli/" >&2
-				exit 1
-			fi
-		fi
-
-		# Log in to Bitwarden if unauthenticated (chezmoi manages the session)
-		bw_status="$(bw status 2>/dev/null | sed -n 's/.*"status":"\([^"]*\)".*/\1/p')"
-		if [ "$bw_status" = "unauthenticated" ]; then
-			echo "Bitwarden vault is not logged in. Please log in:" >&2
-			bw login </dev/tty
-			bw_status="locked"
-		fi
-
-		if [ "$bw_status" = "locked" ]; then
-			if [ -n "${BW_PASSWORD:-}" ]; then
-				BW_SESSION="$(bw unlock --passwordenv BW_PASSWORD --raw)"
-			else
-				echo "Bitwarden vault is locked. Please unlock:" >&2
-				BW_SESSION="$(bw unlock --raw </dev/tty)"
-			fi
-			export BW_SESSION
-		fi
-
-		echo "Syncing Bitwarden vault..." >&2
-		if [ -n "${BW_SESSION:-}" ]; then
-			bw sync --session "$BW_SESSION"
-		else
-			bw sync
-		fi
-	fi
-fi
+# Secrets come from 1Password (`op`). Templates skip them until `op` is installed
+# and signed in, so the first apply works on a fresh machine.
 
 # POSIX way to get script's dir: https://stackoverflow.com/a/29834779/12156188
 script_dir="$(cd -P -- "$(dirname -- "$(command -v -- "$0")")" && pwd -P)"

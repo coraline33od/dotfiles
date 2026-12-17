@@ -130,21 +130,22 @@ setup() {
   grep -q 'exec "${install_script}"' "$REPO_ROOT/setup.sh"
 }
 
-@test "install.sh: installs bitwarden-cli via brew (non-codespaces)" {
-  grep -q 'brew install bitwarden-cli' "$REPO_ROOT/install.sh.tmpl"
-}
-
 @test "install.sh: bw install is gated on non-codespaces" {
   grep -q 'CODESPACES' "$REPO_ROOT/install.sh.tmpl"
 }
 
-@test "install.sh: checks bw status and prompts login" {
-  grep -q 'bw status' "$REPO_ROOT/install.sh.tmpl"
-  grep -q 'bw login' "$REPO_ROOT/install.sh.tmpl"
+@test "install.sh: needs no secrets manager before chezmoi init" {
+  ! grep -qE '\bbw (status|login|unlock|sync)\b' "$REPO_ROOT/install.sh.tmpl"
+  ! grep -q 'op signin' "$REPO_ROOT/install.sh.tmpl"
 }
 
-@test "install.sh: unlocks bw when vault is locked" {
-  grep -q 'bw unlock --passwordenv BW_PASSWORD --raw' "$REPO_ROOT/install.sh.tmpl"
+@test "wakatime template renders without 1Password CLI on a fresh machine" {
+  local chezmoi_bin
+  chezmoi_bin="$(command -v chezmoi)"
+  run env PATH=/usr/bin:/bin CI= CODESPACES= "$chezmoi_bin" --source "$REPO_ROOT/home" execute-template --init \
+    --file "$REPO_ROOT/home/dot_config/wakatime/dot_wakatime.cfg.tmpl"
+  [ "$status" -eq 0 ]
+  [[ "$output" != *api_key* ]]
 }
 
 @test "bootstrap_windows: elevated block installs Chocolatey packages and provisions WSL" {
@@ -170,21 +171,6 @@ setup() {
   grep -q '_resolve_choco_lib_dir' "$REPO_ROOT/home/dot_scripts/executable_choco-review"
   grep -q 'grep -qxF "\$pkg"' "$REPO_ROOT/home/dot_scripts/executable_choco-review"
   grep -q '_has_parent_package_installed' "$REPO_ROOT/home/dot_scripts/executable_choco-review"
-}
-
-@test "install.sh: skips bw setup when non-interactive unless forced" {
-  grep -q '\[ ! -t 0 \] || \[ ! -t 1 \]' "$REPO_ROOT/install.sh.tmpl"
-  grep -q 'DOTFILES_FORCE_BITWARDEN' "$REPO_ROOT/install.sh.tmpl"
-  grep -q 'Skipping Bitwarden setup: non-interactive session detected' "$REPO_ROOT/install.sh.tmpl"
-}
-
-@test "install.sh: syncs bw vault after login" {
-  grep -q 'bw sync' "$REPO_ROOT/install.sh.tmpl"
-  local bw_login
-  bw_login=$(grep -n 'bw login' "$REPO_ROOT/install.sh.tmpl" | head -1 | cut -d: -f1)
-  local bw_sync
-  bw_sync=$(grep -n 'bw sync' "$REPO_ROOT/install.sh.tmpl" | head -1 | cut -d: -f1)
-  [ "$bw_sync" -gt "$bw_login" ]
 }
 
 # --- bootstrap_windows: mise error handling ---

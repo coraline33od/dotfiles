@@ -10,9 +10,6 @@
     private = {{ $private }}
     obsidianVaultPath = {{ $obsidianVaultPath | quote }}
 
-[bitwarden]
-    command = "bw"
-
 {{ if eq .chezmoi.os "windows" -}}
 [interpreters.ps1]
     command = "pwsh"

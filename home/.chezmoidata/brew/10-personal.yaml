@@ -11,8 +11,6 @@ brew:
         - type: brew
           name: beads # memory for coding agents
         - type: brew
-          name: bitwarden-cli # chezmoi secrets; remove after the move to 1Password
-        - type: brew
           name: blueutil # Bluetooth on/off from the shell
         - type: brew
           name: btop # resource monitor
