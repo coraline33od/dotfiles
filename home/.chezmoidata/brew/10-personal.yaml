@@ -1,0 +1,50 @@
+---
+# yaml-language-server: $schema=../../../schemas/brew-overlays.schema.json
+# Personal additions on top of the base overlay (00-base.yaml).
+# Add each new tool here, and install it with `chezmoi apply`, not with a plain `brew install`.
+brew:
+  overlays:
+    personal:
+      packages:
+        - type: brew
+          name: awscli # AWS command line
+        - type: brew
+          name: beads # memory for coding agents
+        - type: brew
+          name: bitwarden-cli # chezmoi secrets; remove after the move to 1Password
+        - type: brew
+          name: blueutil # Bluetooth on/off from the shell
+        - type: brew
+          name: btop # resource monitor
+        - type: brew
+          name: cloudflared # Cloudflare Tunnel client
+        - type: brew
+          name: docker-buildx # BuildKit plugin for docker
+        - type: brew
+          name: k9s # Kubernetes terminal UI
+        - type: brew
+          name: mkcert # local trusted dev certificates
+        - type: brew
+          name: sops # encrypted files
+        - type: brew
+          name: thefuck # fix the last mistyped command
+        - type: cask
+          name: claude # Claude desktop app
+          conditions:
+            - { kind: os, op: is, value: mac }
+        - type: cask
+          name: claude-code # Claude Code CLI
+          conditions:
+            - { kind: os, op: is, value: mac }
+        - type: cask
+          name: gcloud-cli # Google Cloud CLI
+          conditions:
+            - { kind: os, op: is, value: mac }
+        - type: cask
+          name: google-chrome # browser
+          conditions:
+            - { kind: os, op: is, value: mac }
+        - type: cask
+          name: prismlauncher # Minecraft launcher
+          conditions:
+            - { kind: os, op: is, value: mac }
