@@ -164,7 +164,7 @@ brew:
           conditions:
             - { kind: os, op: is, value: mac }
         - type: cask
-          name: amethyst # tiling wm
+          name: nikitabobko/tap/aerospace # tiling wm, config in ~/.config/aerospace
           conditions:
             - { kind: os, op: is, value: mac }
         - type: cask
